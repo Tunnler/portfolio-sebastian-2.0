@@ -1,19 +1,34 @@
-import { Button } from "@/components/ui/button"
+import { Hero } from "@/components/hero"
+import { Navbar } from "@/components/navbar"
+import { Profile } from "@/components/profile"
+import { Projects } from "@/components/projects"
+import { SiteContainer } from "@/components/site-container"
+import { StackSection } from "@/components/stack-section"
 
-export default function Page() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <>
+      <Navbar />
+
+      <main className="min-h-screen">
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute left-1/2 top-20 h-72 w-72 -translate-x-1/2 rounded-full bg-zinc-300/20 blur-3xl dark:bg-white/10" />
+          <div className="absolute bottom-20 right-0 h-64 w-64 rounded-full bg-zinc-400/10 blur-3xl dark:bg-zinc-500/10" />
         </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+
+        <SiteContainer>
+          <Hero />
+          <Profile />
+          <Projects />
+          <StackSection />
+
+
+
+          <section id="contacto" className="min-h-screen scroll-mt-32">
+            Contacto
+          </section>
+        </SiteContainer>
+      </main>
+    </>
   )
 }
