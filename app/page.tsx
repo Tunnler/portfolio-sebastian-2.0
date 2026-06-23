@@ -1,3 +1,4 @@
+import { ContactSection } from "@/components/contact-section"
 import { Hero } from "@/components/hero"
 import { Navbar } from "@/components/navbar"
 import { Profile } from "@/components/profile"
@@ -21,12 +22,7 @@ export default function HomePage() {
           <Profile />
           <Projects />
           <StackSection />
-
-
-
-          <section id="contacto" className="min-h-screen scroll-mt-32">
-            Contacto
-          </section>
+          <ContactSection />
         </SiteContainer>
       </main>
     </>

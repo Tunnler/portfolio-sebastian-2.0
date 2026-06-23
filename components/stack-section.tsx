@@ -32,6 +32,12 @@ import { LinuxIcon } from "@/components/icons/stack/Linux"
 import { WordPressIcon } from "@/components/icons/stack/Wordpress"
 import { GoogleCloudIcon } from "@/components/icons/stack/GoogleCloud"
 
+import { PythonIcon } from "@/components/icons/stack/Python"
+import { CursorIcon } from "@/components/icons/stack/Cursor"
+import { NPMIcon } from "@/components/icons/stack/Npm"
+import { NginxIcon } from "@/components/icons/stack/Nginx"
+import { ClaudeAIIcon } from "@/components/icons/stack/Claude"
+import { PhpIcon } from "@/components/icons/stack/Php"
 
 type StackIcon = ComponentType<SVGProps<SVGSVGElement>>
 
@@ -49,13 +55,14 @@ const stackGroups: StackGroup[] = [
   {
     title: "Frontend",
     technologies: [
-      { name: "HTML", icon: HTMLIcon },
-      { name: "CSS", icon: CssIcon },
-      { name: "JavaScript", icon: JavaScriptIcon },
-      { name: "TypeScript", icon: TypeScriptIcon },
       { name: "React", icon: ReactIcon },
       { name: "Next.js", icon: NextjsIcon },
+      { name: "TypeScript", icon: TypeScriptIcon },
+      { name: "JavaScript", icon: JavaScriptIcon },
+      { name: "HTML", icon: HTMLIcon },
+      { name: "CSS", icon: CssIcon },
       { name: "Tailwind", icon: TailwindIcon },
+      { name: "shadcn/ui", icon: ShadcnIcon },
     ],
   },
   {
@@ -63,33 +70,38 @@ const stackGroups: StackGroup[] = [
     technologies: [
       { name: "Node.js", icon: NodeIcon },
       { name: "Express", icon: ExpressIcon },
-      { name: "Supabase", icon: SupabaseIcon },
+      { name: "Python", icon: PythonIcon },
       { name: "Prisma", icon: PrismaIcon },
-      { name: "AWS", icon: AwsIcon },
+      { name: "Supabase", icon: SupabaseIcon },
       { name: "PostgreSQL", icon: PostgresqlIcon },
       { name: "MySQL", icon: MysqlIcon },
-
-
+      { name: "Php", icon: PhpIcon },
     ],
   },
   {
     title: "Cloud & DevOps",
     technologies: [
+      { name: "AWS", icon: AwsIcon },
       { name: "Docker", icon: DockerIcon },
       { name: "Azure", icon: AzureIcon },
       { name: "Google Cloud", icon: GoogleCloudIcon },
+      { name: "Linux", icon: LinuxIcon },
+      { name: "Git", icon: GitIcon },
+      { name: "Nginx", icon: NginxIcon },
+      { name: "Vercel", icon: VercelIcon },
     ],
   },
   {
     title: "Dev Tools & Otros",
     technologies: [
-      { name: "Git", icon: GitIcon },
       { name: "GitHub", icon: GithubIcon },
+      { name: "Claude AI", icon: ClaudeAIIcon },
+      { name: "ChatGPT", icon: ChatGPTIcon },
+      { name: "Cursor", icon: CursorIcon },
+      { name: "WordPress", icon: WordPressIcon },
       { name: "Postman", icon: PostmanIcon },
       { name: "Figma", icon: FigmaIcon },
-      { name: "ChatGPT", icon: ChatGPTIcon },
-      { name: "Linux", icon: LinuxIcon },
-      { name: "WordPress", icon: WordPressIcon },
+      { name: "NPM", icon: NPMIcon },
     ],
   },
 ]
@@ -98,7 +110,7 @@ export function StackSection() {
   return (
     <section id="stack" className="scroll-mt-32 py-24">
       <div className="mb-10 space-y-3">
-        <p className="text-sm font-semibold uppercase tracking-[0.35em] text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm font-semibold tracking-[0.35em] text-zinc-500 uppercase dark:text-zinc-400">
           Stack
         </p>
 
@@ -112,7 +124,7 @@ export function StackSection() {
           <article
             key={group.title}
             className={cn(
-              "group relative aspect-square overflow-hidden rounded-[2rem] border p-5 backdrop-blur-2xl transition-all duration-300",
+              "group relative aspect-square overflow-hidden rounded-[2rem] border p-4 backdrop-blur-2xl transition-all duration-300 sm:p-5",
               "border-black/10 bg-white/45 shadow-[0_18px_55px_rgba(0,0,0,0.08)] hover:-translate-y-1 hover:bg-white/70",
               "dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[0_18px_55px_rgba(0,0,0,0.35)] dark:hover:bg-white/[0.07]"
             )}
@@ -121,11 +133,11 @@ export function StackSection() {
             <div className="pointer-events-none absolute inset-px rounded-[1.95rem] border border-white/40 dark:border-white/[0.05]" />
 
             <div className="relative z-10 flex h-full flex-col">
-              <h3 className="text-center text-3xl font-black tracking-tight text-zinc-950 dark:text-white">
+              <h3 className="text-center text-2xl font-black tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
                 {group.title}
               </h3>
 
-              <div className="grid flex-1 grid-cols-3 place-items-center gap-x-3 gap-y-4 pt-6">
+              <div className="grid flex-1 grid-cols-4 place-items-center gap-x-2 gap-y-4 pt-6">
                 {group.technologies.map((technology) => {
                   const Icon = technology.icon
 
@@ -136,17 +148,17 @@ export function StackSection() {
                     >
                       <div
                         className={cn(
-                          "flex size-14 items-center justify-center rounded-2xl border backdrop-blur-xl transition-all duration-300",
+                          "flex size-12 items-center justify-center rounded-2xl border backdrop-blur-xl transition-all duration-300 sm:size-13 md:size-14",
                           "border-black/10 bg-white/45 shadow-[0_10px_30px_rgba(0,0,0,0.08)]",
                           "group-hover:bg-white/65",
                           "dark:border-white/10 dark:bg-white/[0.05] dark:shadow-[0_10px_30px_rgba(0,0,0,0.25)]",
                           "dark:group-hover:bg-white/[0.09]"
                         )}
                       >
-                        <Icon className="size-8" />
+                        <Icon className="size-7 sm:size-8" />
                       </div>
 
-                      <span className="max-w-20 truncate text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                      <span className="max-w-16 truncate text-[11px] font-bold text-zinc-700 sm:max-w-20 sm:text-xs dark:text-zinc-300">
                         {technology.name}
                       </span>
                     </div>
