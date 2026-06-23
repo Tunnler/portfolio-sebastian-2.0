@@ -67,7 +67,7 @@ export function Profile() {
                             index === experiences.length - 1 && "pb-0"
                         )}
                     >
-                        <div className="absolute -left-[32px] top-1 flex size-3.5 items-center justify-center rounded-full border border-black/10 bg-white/80 shadow-[0_0_18px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:border-white/20 dark:bg-white/80 dark:shadow-[0_0_20px_rgba(255,255,255,0.25)]">
+                        <div className="absolute left-[-32px] top-1 flex size-3.5 items-center justify-center rounded-full border border-black/10 bg-white/80 shadow-[0_0_18px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:border-white/20 dark:bg-white/80 dark:shadow-[0_0_20px_rgba(255,255,255,0.25)]">
                             <div className="size-1.5 rounded-full bg-zinc-950 dark:bg-zinc-950" />
                         </div>
 
@@ -76,12 +76,12 @@ export function Profile() {
                                 "group relative overflow-hidden rounded-3xl border p-6 backdrop-blur-2xl transition-all duration-300",
                                 "border-black/10 bg-white/45 shadow-[0_18px_55px_rgba(0,0,0,0.08)]",
                                 "hover:-translate-y-1 hover:bg-white/70",
-                                "dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[0_18px_55px_rgba(0,0,0,0.35)]",
+                                "dark:border-white/10 dark:bg-white/4 dark:shadow-[0_18px_55px_rgba(0,0,0,0.35)]",
                                 "dark:hover:bg-white/[0.07]"
                             )}
                         >
-                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/40 via-white/10 to-transparent opacity-60 dark:from-white/[0.08] dark:via-white/[0.02]" />
-                            <div className="pointer-events-none absolute inset-px rounded-[23px] border border-white/40 dark:border-white/[0.04]" />
+                            <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/40 via-white/10 to-transparent opacity-60 dark:from-white/8 dark:via-white/2" />
+                            <div className="pointer-events-none absolute inset-px rounded-[23px] border border-white/40 dark:border-white/4" />
 
                             <div className="relative z-10">
                                 <div className="flex flex-wrap items-start justify-between gap-2">
@@ -93,7 +93,7 @@ export function Profile() {
                                             {experience.company}
                                         </p>
                                     </div>
-                                    <div className="mt-3 inline-flex shrink-0 rounded-full border border-black/10 bg-white/50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-500 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05] dark:text-zinc-400">
+                                    <div className="mt-3 inline-flex shrink-0 rounded-full border border-black/10 bg-white/50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-500 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-zinc-400">
                                         {experience.date}
                                     </div>
                                 </div>

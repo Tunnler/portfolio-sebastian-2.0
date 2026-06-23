@@ -97,7 +97,7 @@ export function Hero() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="relative mb-3 size-32 overflow-hidden rounded-full border border-black/10 bg-white/40 shadow-2xl shadow-black/10 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04]"
+            className="relative mb-3 size-32 overflow-hidden rounded-full border border-black/10 bg-white/40 shadow-2xl shadow-black/10 backdrop-blur-xl dark:border-white/10 dark:bg-white/4"
           >
             <Image
               src="/profile.jpg"

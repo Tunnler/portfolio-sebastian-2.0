@@ -71,16 +71,16 @@ export function ContactSection() {
         className={cn(
           "relative overflow-hidden rounded-[2rem] border p-5 backdrop-blur-2xl sm:p-7",
           "border-black/10 bg-white/45 shadow-[0_18px_55px_rgba(0,0,0,0.08)]",
-          "dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[0_18px_55px_rgba(0,0,0,0.35)]"
+          "dark:border-white/10 dark:bg-white/4 dark:shadow-[0_18px_55px_rgba(0,0,0,0.35)]"
         )}
       >
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/60 via-white/10 to-transparent opacity-70 dark:from-white/[0.08] dark:via-white/[0.02]" />
-        <div className="pointer-events-none absolute inset-px rounded-[1.95rem] border border-white/40 dark:border-white/[0.05]" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/60 via-white/10 to-transparent opacity-70 dark:from-white/8 dark:via-white/2" />
+        <div className="pointer-events-none absolute inset-px rounded-[1.95rem] border border-white/40 dark:border-white/5" />
 
         <div className="relative z-10 space-y-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/50 px-3 py-1.5 text-xs font-semibold text-zinc-600 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05] dark:text-zinc-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/50 px-3 py-1.5 text-xs font-semibold text-zinc-600 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
                 <span className="size-2 rounded-full bg-emerald-500 shadow-[0_0_14px_rgba(16,185,129,0.9)]" />
                 Disponible para proyectos
               </div>
@@ -98,7 +98,7 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="flex size-16 shrink-0 items-center justify-center rounded-[1.5rem] border border-black/10 bg-white/50 text-zinc-950 shadow-[0_12px_35px_rgba(0,0,0,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06] dark:text-white dark:shadow-[0_12px_35px_rgba(0,0,0,0.3)]">
+            <div className="flex size-16 shrink-0 items-center justify-center rounded-[1.5rem] border border-black/10 bg-white/50 text-zinc-950 shadow-[0_12px_35px_rgba(0,0,0,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-white/6 dark:text-white dark:shadow-[0_12px_35px_rgba(0,0,0,0.3)]">
               <Send className="size-7" />
             </div>
           </div>
@@ -108,7 +108,7 @@ export function ContactSection() {
               className={cn(
                 "rounded-[1.5rem] border p-4 backdrop-blur-xl",
                 "border-black/10 bg-white/40",
-                "dark:border-white/10 dark:bg-white/[0.04]"
+                "dark:border-white/10 dark:bg-white/4"
               )}
             >
               <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
@@ -125,7 +125,7 @@ export function ContactSection() {
               className={cn(
                 "rounded-[1.5rem] border p-4 backdrop-blur-xl",
                 "border-black/10 bg-white/40",
-                "dark:border-white/10 dark:bg-white/[0.04]"
+                "dark:border-white/10 dark:bg-white/4"
               )}
             >
               <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
@@ -147,7 +147,7 @@ export function ContactSection() {
               className={cn(
                 "h-12 rounded-2xl border px-6 font-semibold backdrop-blur-2xl",
                 "border-black/10 bg-zinc-950/85 text-white shadow-[0_10px_35px_rgba(0,0,0,0.18)] hover:bg-zinc-950/75 hover:text-white",
-                "dark:border-white/15 dark:bg-white/[0.12] dark:text-white dark:shadow-[0_10px_35px_rgba(255,255,255,0.06)] dark:hover:bg-white/[0.18]"
+                "dark:border-white/15 dark:bg-white/12 dark:text-white dark:shadow-[0_10px_35px_rgba(255,255,255,0.06)] dark:hover:bg-white/18"
               )}
             >
               <Link href={`mailto:${contact.email}`}>
@@ -164,7 +164,7 @@ export function ContactSection() {
               className={cn(
                 "h-12 rounded-2xl border px-6 font-semibold backdrop-blur-2xl",
                 "border-black/10 bg-white/45 text-zinc-800 shadow-[0_10px_35px_rgba(0,0,0,0.08)] hover:bg-white/70 hover:text-zinc-950",
-                "dark:border-white/10 dark:bg-white/[0.06] dark:text-zinc-200 dark:shadow-[0_10px_35px_rgba(0,0,0,0.24)] dark:hover:bg-white/[0.12] dark:hover:text-white"
+                "dark:border-white/10 dark:bg-white/6 dark:text-zinc-200 dark:shadow-[0_10px_35px_rgba(0,0,0,0.24)] dark:hover:bg-white/12 dark:hover:text-white"
               )}
             >
               {copied ? (
@@ -193,11 +193,11 @@ export function ContactSection() {
                   className={cn(
                     "group flex items-center justify-between rounded-[1.4rem] border p-4 backdrop-blur-xl transition-all duration-300",
                     "border-black/10 bg-white/40 text-zinc-700 hover:-translate-y-0.5 hover:bg-white/70 hover:text-zinc-950",
-                    "dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:bg-white/[0.09] dark:hover:text-white"
+                    "dark:border-white/10 dark:bg-white/4 dark:text-zinc-300 dark:hover:bg-white/9 dark:hover:text-white"
                   )}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex size-10 items-center justify-center rounded-2xl border border-black/10 bg-white/50 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]">
+                    <div className="flex size-10 items-center justify-center rounded-2xl border border-black/10 bg-white/50 backdrop-blur-xl dark:border-white/10 dark:bg-white/6">
                       <Icon className="size-5" />
                     </div>
 

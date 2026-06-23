@@ -96,8 +96,8 @@ export function Navbar() {
             "shadow-[0_8px_40px_rgba(0,0,0,0.16)] backdrop-blur-2xl",
             "border-black/10 bg-white/45",
             "dark:border-white/10 dark:bg-black/25 dark:shadow-[0_8px_40px_rgba(0,0,0,0.35)]",
-            "before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:bg-white/20 dark:before:bg-white/[0.03]",
-            "after:pointer-events-none after:absolute after:inset-px after:rounded-full after:border after:border-white/30 dark:after:border-white/[0.04]"
+            "before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:bg-white/20 dark:before:bg-white/3",
+            "after:pointer-events-none after:absolute after:inset-px after:rounded-full after:border after:border-white/30 dark:after:border-white/4"
           )}
         >
           <div className="relative z-10 flex min-w-0 items-center gap-1">   
@@ -144,7 +144,7 @@ export function Navbar() {
               className={cn(
                 "flex size-9 items-center justify-center rounded-full border transition-all duration-300",
                 "border-black/10 bg-white/60 text-zinc-700 hover:bg-white hover:text-zinc-950",
-                "dark:border-white/10 dark:bg-white/[0.06] dark:text-zinc-300 dark:hover:bg-white/[0.12] dark:hover:text-white"
+                "dark:border-white/10 dark:bg-white/6 dark:text-zinc-300 dark:hover:bg-white/12 dark:hover:text-white"
               )}
             >
               {mounted ? (

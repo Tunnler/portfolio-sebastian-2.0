@@ -126,11 +126,11 @@ export function StackSection() {
             className={cn(
               "group relative aspect-square overflow-hidden rounded-[2rem] border p-4 backdrop-blur-2xl transition-all duration-300 sm:p-5",
               "border-black/10 bg-white/45 shadow-[0_18px_55px_rgba(0,0,0,0.08)] hover:-translate-y-1 hover:bg-white/70",
-              "dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[0_18px_55px_rgba(0,0,0,0.35)] dark:hover:bg-white/[0.07]"
+              "dark:border-white/10 dark:bg-white/4 dark:shadow-[0_18px_55px_rgba(0,0,0,0.35)] dark:hover:bg-white/7"
             )}
           >
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/60 via-white/10 to-transparent opacity-70 dark:from-white/[0.08] dark:via-white/[0.02]" />
-            <div className="pointer-events-none absolute inset-px rounded-[1.95rem] border border-white/40 dark:border-white/[0.05]" />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/60 via-white/10 to-transparent opacity-70 dark:from-white/8 dark:via-white/2" />
+            <div className="pointer-events-none absolute inset-px rounded-[1.95rem] border border-white/40 dark:border-white/5" />
 
             <div className="relative z-10 flex h-full flex-col">
               <h3 className="text-center text-2xl font-black tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
@@ -151,8 +151,8 @@ export function StackSection() {
                           "flex size-12 items-center justify-center rounded-2xl border backdrop-blur-xl transition-all duration-300 sm:size-13 md:size-14",
                           "border-black/10 bg-white/45 shadow-[0_10px_30px_rgba(0,0,0,0.08)]",
                           "group-hover:bg-white/65",
-                          "dark:border-white/10 dark:bg-white/[0.05] dark:shadow-[0_10px_30px_rgba(0,0,0,0.25)]",
-                          "dark:group-hover:bg-white/[0.09]"
+                          "dark:border-white/10 dark:bg-white/5 dark:shadow-[0_10px_30px_rgba(0,0,0,0.25)]",
+                          "dark:group-hover:bg-white/9"
                         )}
                       >
                         <Icon className="size-7 sm:size-8" />
