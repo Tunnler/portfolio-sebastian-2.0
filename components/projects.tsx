@@ -57,7 +57,7 @@ export function Projects() {
                 </h2>
 
                 <p className="max-w-2xl text-base font-medium leading-relaxed text-zinc-600 dark:text-zinc-300">
-                    Una selección de proyectos donde combino desarrollo full stack,
+                    Una selección de proyectos donde combino desarrollo Fullstack,
                     diseño de interfaces modernas y soluciones orientadas a negocio.
                 </p>
             </div>

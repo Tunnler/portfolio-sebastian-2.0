@@ -1,9 +1,10 @@
 // components/navbar.tsx
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react" // <-- Añadido useRef
 import Link from "next/link"
 import { useTheme } from "next-themes"
+import { AnimatePresence, motion } from "motion/react"
 import {
   Folder,
   Home,
@@ -52,6 +53,8 @@ const navItems = [
 export function Navbar() {
   const [activeSection, setActiveSection] = useState("inicio")
   const [mounted, setMounted] = useState(false)
+  // Candado para evitar que el observer dispare durante el scroll por click
+  const isClickScrolling = useRef(false) 
 
   const { theme, setTheme } = useTheme()
 
@@ -66,6 +69,9 @@ export function Navbar() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        // Si estamos scrolleando por un click, ignoramos el observer
+        if (isClickScrolling.current) return
+
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setActiveSection(entry.target.id)
@@ -86,6 +92,19 @@ export function Navbar() {
   }, [])
 
   const isDark = theme === "dark"
+
+  // Función al hacer click
+  const handleNavClick = (id: string) => {
+    setActiveSection(id) // La burbuja se mueve inmediatamente
+    
+    // Activamos el candado
+    isClickScrolling.current = true
+    
+    // Después de 800ms (duración del scroll suave), desactivamos el candado
+    setTimeout(() => {
+      isClickScrolling.current = false
+    }, 3000)
+  }
 
   return (
     <header className="fixed left-0 top-5 z-50 w-full px-4">
@@ -110,27 +129,42 @@ export function Navbar() {
                   key={item.id}
                   href={item.href}
                   scroll={true}
-                  onClick={() => setActiveSection(item.id)}
+                  onClick={() => handleNavClick(item.id)} // <-- Usamos la nueva función
                   className={cn(
-                    "flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-all duration-300",
-                    "text-zinc-500 hover:text-zinc-950",
-                    "dark:text-zinc-500 dark:hover:text-zinc-100",
-                    isActive &&
-                      "bg-zinc-950 text-white shadow-[0_6px_20px_rgba(0,0,0,0.16)] hover:text-white",
-                    isActive &&
-                      "dark:bg-[#f4eee6] dark:text-zinc-950 dark:shadow-[0_6px_20px_rgba(244,238,230,0.18)] dark:hover:text-zinc-950"
+                    "relative flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors duration-300",
+                    isActive
+                      ? "text-white dark:text-zinc-950"
+                      : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-500 dark:hover:text-zinc-100"
                   )}
                 >
+                  {/* BURBUJA ANIMADA */}
+                  {isActive && (
+                    <motion.div
+                      layoutId="navBubble"
+                      className={cn(
+                        "absolute inset-0 rounded-full shadow-[0_6px_20px_rgba(0,0,0,0.16)]",
+                        "bg-zinc-950",
+                        "dark:bg-[#f4eee6] dark:shadow-[0_6px_20px_rgba(244,238,230,0.18)]"
+                      )}
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 30,
+                      }}
+                    />
+                  )}
+
+                  {/* CONTENIDO (Icono y Texto) */}
                   <Icon
                     className={cn(
-                      "size-4 shrink-0 transition-all duration-300",
-                      isActive
-                        ? "text-white dark:text-zinc-950"
-                        : "text-zinc-500"
+                      "relative z-10 size-4 shrink-0 transition-colors duration-300",
+                      isActive ? "text-white dark:text-zinc-950" : "text-zinc-500"
                     )}
                   />
 
-                  <span className="hidden sm:inline">{item.label}</span>
+                  <span className="relative z-10 hidden sm:inline">
+                    {item.label}
+                  </span>
                 </Link>
               )
             })}
@@ -142,17 +176,27 @@ export function Navbar() {
               aria-label="Cambiar tema"
               onClick={() => setTheme(isDark ? "light" : "dark")}
               className={cn(
-                "flex size-9 items-center justify-center rounded-full border transition-all duration-300",
+                "relative flex size-9 items-center justify-center rounded-full border transition-all duration-300",
                 "border-black/10 bg-white/60 text-zinc-700 hover:bg-white hover:text-zinc-950",
                 "dark:border-white/10 dark:bg-white/6 dark:text-zinc-300 dark:hover:bg-white/12 dark:hover:text-white"
               )}
             >
               {mounted ? (
-                isDark ? (
-                  <Sun className="size-4" />
-                ) : (
-                  <Moon className="size-4" />
-                )
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={isDark ? "sun" : "moon"}
+                    initial={{ y: -15, opacity: 0, rotate: -90 }}
+                    animate={{ y: 0, opacity: 1, rotate: 0 }}
+                    exit={{ y: 15, opacity: 0, rotate: 90 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {isDark ? (
+                      <Sun className="size-4" />
+                    ) : (
+                      <Moon className="size-4" />
+                    )}
+                  </motion.div>
+                </AnimatePresence>
               ) : (
                 <span className="size-4" />
               )}

@@ -117,6 +117,10 @@ export function StackSection() {
         <h2 className="text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
           Tecnologías
         </h2>
+
+        <p className="max-w-2xl text-base leading-relaxed font-medium text-zinc-600 dark:text-zinc-300">
+          Un conjunto de tecnologías modernas que utilizo para desarrollar aplicaciones web rápidas, funcionales y con un diseño cuidado.
+        </p>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">

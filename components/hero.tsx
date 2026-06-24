@@ -60,23 +60,35 @@ const scaleInVariants: Variants = {
 
 export function Hero() {
   const glassBase =
-    "relative overflow-hidden rounded-2xl border backdrop-blur-2xl transition-all duration-300 " +
-    "before:pointer-events-none before:absolute before:inset-0 before:bg-white/20 before:opacity-70 " +
-    "after:pointer-events-none after:absolute after:inset-px after:rounded-[15px] after:border after:border-white/30 " +
-    "hover:-translate-y-0.5 active:translate-y-0"
+    "group relative isolate overflow-hidden rounded-full border backdrop-blur-2xl backdrop-saturate-150 " +
+    "transition-all duration-300 ease-out " +
+    "before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:bg-white/25 before:opacity-70 " +
+    "after:pointer-events-none after:absolute after:inset-px after:rounded-full after:border after:border-white/35 " +
+    "hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
 
   const glassPrimary =
-    "border-black/10 bg-zinc-950/85 text-white shadow-[0_10px_35px_rgba(0,0,0,0.18)] hover:bg-zinc-950/75 " +
-    "dark:border-white/20 dark:bg-white/[0.08] dark:text-white dark:shadow-[0_10px_50px_rgba(255,255,255,0.08)] dark:hover:bg-white/[0.15] " +
-    "dark:after:border-white/40 dark:before:bg-white/10 dark:shadow-lg"
+    "border-white/35 bg-white/30 text-zinc-950 " +
+    "shadow-[0_8px_30px_rgba(0,0,0,0.10),inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-18px_40px_rgba(255,255,255,0.18)] " +
+    "hover:bg-white/45 hover:shadow-[0_14px_45px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.75),inset_0_-18px_40px_rgba(255,255,255,0.22)] " +
+    "dark:border-white/18 dark:bg-white/[0.10] dark:text-white " +
+    "dark:shadow-[0_10px_35px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-18px_45px_rgba(255,255,255,0.06)] " +
+    "dark:hover:bg-white/[0.16] dark:after:border-white/25 dark:before:bg-white/10"
 
   const glassSecondary =
-    "border-black/10 bg-white/45 text-zinc-800 shadow-[0_10px_35px_rgba(0,0,0,0.08)] hover:bg-white/70 hover:text-zinc-950 " +
-    "dark:border-white/10 dark:bg-white/[0.06] dark:text-zinc-200 dark:shadow-[0_10px_35px_rgba(0,0,0,0.24)] dark:hover:bg-white/[0.12] dark:hover:text-white"
+    "border-white/35 bg-white/20 text-zinc-800 " +
+    "shadow-[0_8px_28px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-16px_36px_rgba(255,255,255,0.14)] " +
+    "hover:bg-white/35 hover:text-zinc-950 " +
+    "dark:border-white/14 dark:bg-white/[0.07] dark:text-zinc-200 " +
+    "dark:shadow-[0_10px_32px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.18),inset_0_-16px_40px_rgba(255,255,255,0.05)] " +
+    "dark:hover:bg-white/[0.13] dark:hover:text-white dark:after:border-white/22 dark:before:bg-white/8"
 
   const glassIcon =
-    "border-black/10 bg-white/45 text-zinc-700 shadow-[0_10px_30px_rgba(0,0,0,0.08)] hover:bg-white/70 hover:text-zinc-950 " +
-    "dark:border-white/10 dark:bg-white/[0.06] dark:text-zinc-300 dark:shadow-[0_10px_30px_rgba(0,0,0,0.24)] dark:hover:bg-white/[0.12] dark:hover:text-white"
+    "border-white/35 bg-white/20 text-zinc-700 " +
+    "shadow-[0_8px_24px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-14px_32px_rgba(255,255,255,0.12)] " +
+    "hover:bg-white/35 hover:text-zinc-950 " +
+    "dark:border-white/14 dark:bg-white/[0.07] dark:text-zinc-300 " +
+    "dark:shadow-[0_10px_28px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-14px_36px_rgba(255,255,255,0.04)] " +
+    "dark:hover:bg-white/[0.13] dark:hover:text-white dark:after:border-white/22 dark:before:bg-white/8"
 
   return (
     <section
