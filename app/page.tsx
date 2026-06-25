@@ -26,7 +26,7 @@ export default function HomePage() {
 
           <div className="absolute top-1/3 -right-40 size-[480px] rounded-full bg-violet-300/35 blur-3xl dark:bg-violet-400/15" />
 
-          <div className="absolute bottom-[-180px] left-1/3 size-[520px] rounded-full bg-violet-200/35 blur-3xl dark:bg-violet-300/10" />
+          <div className="absolute bottom-[-180px] left-1/3 size-[600px] rounded-full bg-violet-200/35 blur-3xl dark:bg-violet-300/10" />
 
           {/* Manchas suaves tipo liquid glass */}
           <div className="absolute left-[18%] top-[28%] size-24 rounded-full bg-white/70 blur-2xl dark:bg-white/10" />
@@ -36,7 +36,7 @@ export default function HomePage() {
           <div className="absolute left-[55%] bottom-[22%] size-28 rounded-full bg-white/70 blur-2xl dark:bg-white/7" />
 
           {/* Textura sutil */}
-          <div className="absolute inset-0 opacity-[0.22] [background-image:radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.18)_1px,transparent_0)] [background-size:22px_22px] dark:opacity-[0.06] dark:[background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)]" />
+          <div className="absolute inset-0 opacity-[0.22] bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.80)_1px,transparent_0)] bg-size-[22px_22px] dark:opacity-[0.06] dark:bg-[radial-gradient(circle_at_1px_1px,white_1px,transparent_0)]" />
 
           {/* Viñeta */}
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(255,255,255,0.25)_60%,rgba(0,0,0,0.08)_100%)] dark:bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.55)_80%)]" />

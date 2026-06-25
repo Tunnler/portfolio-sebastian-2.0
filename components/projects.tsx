@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
 import { ArrowUpRight, ExternalLink } from "lucide-react"
-import GitHub, { GitHubIcon } from "@/components/icons/GitHub"
+import { GitHubIcon } from "@/components/icons/GitHub"
 
 import {
     Carousel,
@@ -69,16 +69,16 @@ export function Projects() {
                         type="button"
                         onClick={() => openProject(project)}
                         className={cn(
-                            "group relative w-full overflow-hidden rounded-[1.7rem] border p-2.5 text-left backdrop-blur-2xl transition-all duration-300",
+                            "group relative w-full overflow-hidden rounded-[1.7rem] border text-left backdrop-blur-2xl transition-all duration-300",
                             "border-black/10 bg-white/45 shadow-[0_18px_55px_rgba(0,0,0,0.08)] hover:-translate-y-1 hover:bg-white/70",
-                            "dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[0_18px_55px_rgba(0,0,0,0.35)] dark:hover:bg-white/[0.07]"
+                            "dark:border-white/10 dark:bg-white/4 dark:shadow-[0_18px_55px_rgba(0,0,0,0.35)] dark:hover:bg-white/[0.07]"
                         )}
                     >
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/50 via-white/10 to-transparent opacity-70 dark:from-white/[0.08] dark:via-white/[0.02]" />
-                        <div className="pointer-events-none absolute inset-px rounded-[1.6rem] border border-white/40 dark:border-white/[0.04]" />
+                        <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/50 via-white/10 to-transparent opacity-70 dark:from-white/8 dark:via-white/2" />
+                        <div className="pointer-events-none absolute inset-px rounded-[1.6rem] border border-white/40 dark:border-white/4" />
 
                         <div className="relative z-10">
-                            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.2rem] border border-black/10 bg-zinc-100 dark:border-white/10 dark:bg-white/[0.04]">
+                            <div className="relative aspect-3/2 overflow-hidden rounded-t-[1.7rem] border-b border-black/10 bg-zinc-100 dark:border-white/10 dark:bg-white/4">
                                 <Image
                                     src={project.images[0]}
                                     alt={project.title}
@@ -97,7 +97,7 @@ export function Projects() {
                                         {project.title}
                                     </h3>
 
-                                    <p className="mt-2 inline-flex rounded-full border border-black/10 bg-white/50 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-zinc-500 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05] dark:text-zinc-400">
+                                    <p className="mt-2 inline-flex rounded-full border border-black/10 bg-white/50 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-zinc-500 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-zinc-400">
                                         {project.category}
                                     </p>
                                 </div>
@@ -110,7 +110,7 @@ export function Projects() {
                                     {project.stacks[0]?.items.slice(0, 4).map((item) => (
                                         <span
                                             key={item}
-                                            className="rounded-full border border-black/10 bg-white/45 px-2.5 py-1 text-[11px] font-semibold text-zinc-600 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300"
+                                            className="rounded-full border border-black/10 bg-white/45 px-2.5 py-1 text-[11px] font-semibold text-zinc-600 backdrop-blur-xl dark:border-white/10 dark:bg-white/4 dark:text-zinc-300"
                                         >
                                             {item}
                                         </span>
@@ -130,12 +130,12 @@ export function Projects() {
                             "rounded-[2rem] border backdrop-blur-2xl",
                             "border-black/10 bg-white/65 shadow-[0_25px_80px_rgba(0,0,0,0.18)]",
                             "dark:border-white/10 dark:bg-black/35 dark:shadow-[0_25px_90px_rgba(0,0,0,0.65)]",
-                            "supports-[backdrop-filter]:bg-white/55 supports-[backdrop-filter]:dark:bg-black/35"
+                            "supports-backdrop-filter:bg-white/55 supports-backdrop-filter:dark:bg-black/35"
                         )}
                     >
                         <div className="relative flex max-h-[90vh] flex-col overflow-hidden rounded-[2rem]">
-                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/60 via-white/20 to-transparent dark:from-white/[0.10] dark:via-white/[0.03] dark:to-transparent" />
-                            <div className="pointer-events-none absolute inset-px rounded-[1.95rem] border border-white/50 dark:border-white/[0.06]" />
+                            <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/60 via-white/20 to-transparent dark:from-white/10 dark:via-white/3 dark:to-transparent" />
+                            <div className="pointer-events-none absolute inset-px rounded-[1.95rem] border border-white/50 dark:border-white/6" />
 
 
                             {/* HEADER FIJO */}
@@ -147,7 +147,7 @@ export function Projects() {
                                                 {selectedProject.title}
                                             </DialogTitle>
 
-                                            <DialogDescription className="mt-2 inline-flex rounded-full border border-black/10 bg-white/50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-500 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05] dark:text-zinc-400">
+                                            <DialogDescription className="mt-2 inline-flex rounded-full border border-black/10 bg-white/50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-500 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-zinc-400">
                                                 {selectedProject.category}
                                             </DialogDescription>
                                         </div>
@@ -161,7 +161,7 @@ export function Projects() {
                                                     className={cn(
                                                         "h-9 rounded-full border border-black/10 bg-white/45 px-4 text-zinc-700 backdrop-blur-xl",
                                                         "hover:bg-white/70 hover:text-zinc-950",
-                                                        "dark:border-white/10 dark:bg-white/[0.06] dark:text-zinc-300 dark:hover:bg-white/[0.12] dark:hover:text-white"
+                                                        "dark:border-white/10 dark:bg-white/6 dark:text-zinc-300 dark:hover:bg-white/12 dark:hover:text-white"
                                                     )}
                                                 >
                                                     <Link href={selectedProject.githubUrl} target="_blank">
@@ -179,7 +179,7 @@ export function Projects() {
                                                     className={cn(
                                                         "h-9 rounded-full border border-black/10 bg-white/60 px-4 text-zinc-900 backdrop-blur-xl",
                                                         "shadow-[0_10px_30px_rgba(0,0,0,0.10)] hover:bg-white/80",
-                                                        "dark:border-white/10 dark:bg-white/[0.10] dark:text-white dark:hover:bg-white/[0.16]"
+                                                        "dark:border-white/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/16"
                                                     )}
                                                 >
                                                     <Link href={selectedProject.siteUrl} target="_blank">
@@ -206,7 +206,7 @@ export function Projects() {
                                         <CarouselContent>
                                             {selectedProject.images.map((image, index) => (
                                                 <CarouselItem key={image}>
-                                                    <div className="relative aspect-[16/9] overflow-hidden rounded-[1.4rem] border border-black/10 bg-white/30 shadow-[0_20px_60px_rgba(0,0,0,0.12)] dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[0_20px_70px_rgba(0,0,0,0.45)]">
+                                                    <div className="relative aspect-video overflow-hidden rounded-[1.4rem] border border-black/10 bg-white/30 shadow-[0_20px_60px_rgba(0,0,0,0.12)] dark:border-white/10 dark:bg-white/4 dark:shadow-[0_20px_70px_rgba(0,0,0,0.45)]">
                                                         <Image
                                                             src={image}
                                                             alt={`${selectedProject.title} imagen ${index + 1}`}
@@ -218,8 +218,8 @@ export function Projects() {
                                             ))}
                                         </CarouselContent>
 
-                                        <CarouselPrevious className="left-4 border-white/20 bg-black/30 text-white backdrop-blur-xl hover:bg-white hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.08] dark:hover:bg-white dark:hover:text-zinc-950" />
-                                        <CarouselNext className="right-4 border-white/20 bg-black/30 text-white backdrop-blur-xl hover:bg-white hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.08] dark:hover:bg-white dark:hover:text-zinc-950" />
+                                        <CarouselPrevious className="left-4 border-white/20 bg-black/30 text-white backdrop-blur-xl hover:bg-white hover:text-zinc-950 dark:border-white/10 dark:bg-white/8 dark:hover:bg-white dark:hover:text-zinc-950" />
+                                        <CarouselNext className="right-4 border-white/20 bg-black/30 text-white backdrop-blur-xl hover:bg-white hover:text-zinc-950 dark:border-white/10 dark:bg-white/8 dark:hover:bg-white dark:hover:text-zinc-950" />
                                     </Carousel>
 
                                     <p className="text-lg font-semibold leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -238,7 +238,7 @@ export function Projects() {
                                                         {stack.items.map((item) => (
                                                             <span
                                                                 key={item}
-                                                                className="rounded-full border border-black/10 bg-white/45 px-3 py-1.5 text-xs font-semibold text-zinc-700 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05] dark:text-zinc-300"
+                                                                className="rounded-full border border-black/10 bg-white/45 px-3 py-1.5 text-xs font-semibold text-zinc-700 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-zinc-300"
                                                             >
                                                                 {item}
                                                             </span>
